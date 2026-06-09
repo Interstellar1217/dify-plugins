@@ -1,0 +1,20 @@
+identity:
+  author: "interstellar1217"
+  name: "cninfo_hedge"
+  label:
+    en_US: "CNInfo Hedge Crawler"
+    zh_Hans: "巨潮套期保值公告搜索"
+    ja_JP: "CNInfo ヘッジ公告検索"
+    pt_BR: "CNInfo Hedge Crawler"
+  description:
+    en_US: "Search hedge announcements from CNInfo (巨潮资讯网)"
+    zh_Hans: "从巨潮资讯网搜索上市公司套期保值公告"
+    ja_JP: "巨潮資訊網からヘッジ公告を検索します"
+    pt_BR: "Pesquise anúncios de hedge do CNInfo"
+  icon: "icon.svg"
+
+tools:
+  - tools/search_announcements.yaml
+extra:
+  python:
+    source: provider/cninfo_hedge.py

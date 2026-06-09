@@ -1,0 +1,37 @@
+version: 0.0.1
+type: plugin
+author: interstellar1217
+name: cninfo_hedge
+label:
+  en_US: CNInfo Hedge Crawler
+  zh_Hans: 巨潮套期保值公告搜索
+  ja_JP: CNInfo ヘッジ公告検索
+  pt_BR: CNInfo Hedge Crawler
+description:
+  en_US: Search hedge announcements from CNInfo (巨潮资讯网), China's official listed company information disclosure platform. Supports keyword filtering and date range search.
+  zh_Hans: 从巨潮资讯网搜索上市公司套期保值公告，支持关键词过滤和日期范围搜索。
+  ja_JP: 中国の公式上場企業情報開示プラットフォームである巨潮資訊網からヘッジ公告を検索します。キーワードフィルタリングと日付範囲検索をサポートしています。
+  pt_BR: Pesquise anúncios de hedge do CNInfo (巨潮资讯网), a plataforma oficial de divulgação de informações de empresas listadas da China. Suporta filtragem por palavras-chave e busca por intervalo de datas.
+icon: icon.svg
+icon_dark: icon-dark.svg
+resource:
+  memory: 268435456
+  permission:
+    tool:
+      enabled: true
+plugins:
+  tools:
+    - provider/cninfo_hedge.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.0.0
+created_at: 2026-06-04T15:21:26.5014622+08:00
+privacy: PRIVACY.md
+verified: false
