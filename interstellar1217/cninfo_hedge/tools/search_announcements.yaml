@@ -1,0 +1,81 @@
+identity:
+  name: "search_announcements"
+  author: "interstellar1217"
+  label:
+    en_US: "Search Hedge Announcements"
+    zh_Hans: "搜索套期保值公告"
+    ja_JP: "ヘッジ公告を検索"
+    pt_BR: "Pesquisar Anúncios de Hedge"
+description:
+  human:
+    en_US: "Search hedge-related announcements from CNInfo (巨潮资讯网) by keyword, date range, and pagination."
+    zh_Hans: "通过关键词、日期范围和分页从巨潮资讯网搜索套期保值相关公告。"
+    ja_JP: "キーワード、日付範囲、ページネーションで巨潮資訊網からヘッジ関連公告を検索します。"
+    pt_BR: "Pesquise anúncios relacionados a hedge no CNInfo (巨潮资讯网) por palavra-chave, intervalo de datas e paginação."
+  llm: "Search hedge announcements from CNInfo (巨潮资讯网), China's official listed company information disclosure platform. Use this tool when users want to find hedge-related announcements, 套期保值公告, or similar financial disclosures."
+parameters:
+  - name: keyword
+    type: string
+    required: false
+    default: "套期保值"
+    label:
+      en_US: "Keyword"
+      zh_Hans: "关键词"
+      ja_JP: "キーワード"
+      pt_BR: "Palavra-chave"
+    human_description:
+      en_US: "Keyword to search for in announcement titles (default: 套期保值)"
+      zh_Hans: "在公告标题中搜索的关键词（默认：套期保值）"
+      ja_JP: "公告タイトルで検索するキーワード（デフォルト：套期保值）"
+      pt_BR: "Palavra-chave para pesquisar nos títulos dos anúncios (padrão: 套期保值)"
+    llm_description: "Keyword to search for in announcement titles. Default is 套期保值 (hedge)."
+    form: llm
+  - name: start_date
+    type: string
+    required: false
+    label:
+      en_US: "Start Date"
+      zh_Hans: "开始日期"
+      ja_JP: "開始日"
+      pt_BR: "Data de Início"
+    human_description:
+      en_US: "Start date for filtering announcements (format: YYYY-MM-DD, e.g. 2025-01-01)"
+      zh_Hans: "筛选公告的开始日期（格式：YYYY-MM-DD，例如 2025-01-01）"
+      ja_JP: "公告をフィルタリングする開始日（形式：YYYY-MM-DD、例：2025-01-01）"
+      pt_BR: "Data de início para filtrar anúncios (formato: YYYY-MM-DD, ex: 2025-01-01)"
+    llm_description: "Start date for filtering announcements in YYYY-MM-DD format. Optional."
+    form: llm
+  - name: end_date
+    type: string
+    required: false
+    label:
+      en_US: "End Date"
+      zh_Hans: "结束日期"
+      ja_JP: "終了日"
+      pt_BR: "Data de Término"
+    human_description:
+      en_US: "End date for filtering announcements (format: YYYY-MM-DD, e.g. 2025-12-31)"
+      zh_Hans: "筛选公告的结束日期（格式：YYYY-MM-DD，例如 2025-12-31）"
+      ja_JP: "公告をフィルタリングする終了日（形式：YYYY-MM-DD、例：2025-12-31）"
+      pt_BR: "Data de término para filtrar anúncios (formato: YYYY-MM-DD, ex: 2025-12-31)"
+    llm_description: "End date for filtering announcements in YYYY-MM-DD format. Optional."
+    form: llm
+  - name: max_pages
+    type: number
+    required: false
+    default: 1
+    label:
+      en_US: "Max Pages"
+      zh_Hans: "最大页数"
+      ja_JP: "最大ページ数"
+      pt_BR: "Máx. de Páginas"
+    human_description:
+      en_US: "Maximum number of result pages to fetch (30 items per page, default: 1)"
+      zh_Hans: "最大获取的结果页数（每页30条，默认：1）"
+      ja_JP: "取得する最大ページ数（1ページ30件、デフォルト：1）"
+      pt_BR: "Número máximo de páginas de resultados a buscar (30 itens por página, padrão: 1)"
+    llm_description: "Maximum number of result pages to fetch. Each page contains up to 30 announcements. Default is 1."
+    form: llm
+extra:
+  python:
+    source: tools/search_announcements.py
